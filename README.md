@@ -1,43 +1,73 @@
-# PerSite Volume - 能记住每个网站音量的音量控制插件
+# PerSite Volume
 
-把网页音量调低，或放大到 600%。音量按网站保存，下次打开同一个网站时自动使用。
+[English](README.en.md)
 
-[English](#english)
+PerSite Volume 是一个 Chrome 扩展，用于调节网页音量，并为每个网站分别保存音量设置。
 
 ## 功能
 
-- 音量范围 0%–600%，视频、音乐和网页音效都能调节。
-- 按网站记住音量，该网站的所有页面自动应用；`www.example.com` 与 `example.com` 视为同一网站。
-- 也可以只调当前标签页，离开该网站后恢复。
-- 工具栏图标显示当前音量；弹窗列出正在播放声音的标签页。
-- 增强模式：捕获整个标签页的声音，用于无法用普通方式放大的声音。
-- 快捷键 `Alt+Shift+↑` / `Alt+Shift+↓`，可在 `chrome://extensions/shortcuts` 修改。
-- 设置页：默认音量、滑块最大值、管理已保存的网站、导出和导入备份。
-- 支持简体中文、繁體中文和 English。
+- 音量调节范围为 0%–600%。
+- 按网站保存音量，再次打开同一网站时自动应用。
+- 可以只调节当前标签页，不保存到网站设置。
+- 音量不是 100% 时，在工具栏图标上显示当前音量。
+- 弹出窗口中列出正在播放声音的标签页。
+- 增强模式：捕获整个标签页的音频后再调节音量。
+- 支持用快捷键调节音量。
+- 设置页：默认音量、滑块最大值、调节步长；添加、修改、删除和搜索已保存的网站；导出和导入设置。
+- 界面语言：简体中文、繁體中文、English。
+
+## 系统要求
+
+- Chrome 116 或更高版本，或其他基于 Chromium 的浏览器。
 
 ## 安装
 
-1. 打开 `chrome://extensions`，开启右上角的“开发者模式”。
-2. 点击“加载已解压的扩展程序”，选择本仓库的 `extension` 文件夹。
-
-需要 Chrome 116 或更新版本，其他基于 Chromium 的浏览器（如 Edge）也可以使用。
+1. 下载或克隆本仓库。
+2. 在 Chrome 中打开 `chrome://extensions`。
+3. 开启右上角的“开发者模式”。
+4. 点击“加载已解压的扩展程序”，选择仓库中的 `extension` 目录。
 
 ## 使用
 
-点击工具栏图标，用滑块、预设按钮或直接输入数值调整音量。“记住此网站的音量”默认开启；关闭后只对当前标签页生效。
+1. 点击工具栏中的 PerSite Volume 图标，打开弹出窗口。
+2. 拖动滑块、点击预设值或输入数值，设置当前网站的音量。
+3. “记住此网站的音量”默认开启，音量会保存到当前网站。关闭后，音量只对当前标签页生效，离开该网站后失效。
+4. 如果某些声音无法放大，开启“增强模式”。
 
-## 注意
+### 快捷键
 
-- 网页从其他网站加载、且未开放跨域权限的音频只能调低，需要放大时请开启增强模式。
-- 增强模式开启期间，视频全屏只会铺满浏览器窗口。
-- 浏览器内置页面（`chrome://`）和 Chrome 应用商店页面无法调节。
-- 无痕窗口中的调节不会被保存。
+| 操作     | 默认快捷键    |
+| -------- | ------------- |
+| 调高音量 | `Alt+Shift+↑` |
+| 调低音量 | `Alt+Shift+↓` |
+
+快捷键可以在 `chrome://extensions/shortcuts` 中修改。
+
+## 权限说明
+
+| 权限                         | 用途                                                   |
+| ---------------------------- | ------------------------------------------------------ |
+| 访问所有网站（`<all_urls>`） | 在网页中运行音量控制脚本                               |
+| `storage`                    | 保存设置和各网站的音量                                 |
+| `scripting`                  | 在安装前已打开的标签页中加载脚本，并读取页面的播放状态 |
+| `tabCapture`、`offscreen`    | 增强模式                                               |
+| `favicon`                    | 显示网站图标                                           |
+
+## 已知限制
+
+- 从其他域名加载、且没有跨域（CORS）授权的音频只能调低，不能放大。可以使用增强模式放大。
+- 增强模式开启时，视频全屏只会填满浏览器窗口。
+- 无法在 `chrome://` 页面和 Chrome 应用商店页面中使用。
+- 在无痕窗口中调节的音量不会保存。
+- 本地文件（`file://`）需要在扩展详情中开启“允许访问文件网址”。
 
 ## 隐私
 
-所有设置只保存在浏览器本地，不会上传。
+所有设置只保存在浏览器本地，不会发送到任何服务器。
 
 ## 开发
+
+需要 Node.js 20 或更高版本。
 
 ```sh
 npm install
@@ -45,8 +75,13 @@ npx playwright install chromium
 npm test
 ```
 
-## English
+`npm test` 会在无头 Chromium 中加载扩展并运行端到端测试。修改 `assets/icon.svg` 后，运行 `npm run icons` 重新生成图标。
 
-**PerSite Volume** is a volume control that remembers the volume of each website. Turn any page down or boost it up to 600%; the next time you open the site, the same volume is applied automatically. It can also adjust a single tab only, and an enhanced mode captures the whole tab for audio that cannot be boosted otherwise.
+### 目录结构
 
-To install, open `chrome://extensions`, turn on Developer mode, click "Load unpacked" and select the `extension` folder (Chrome 116 or later). All settings stay in the browser.
+```
+extension/   扩展源代码，在 Chrome 中加载此目录
+tests/       端到端测试
+scripts/     图标生成脚本
+assets/      图标源文件
+```
