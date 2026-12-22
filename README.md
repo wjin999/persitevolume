@@ -1,87 +1,47 @@
 # PerSite Volume
 
-[English](README.en.md)
+A Chrome extension that sets the volume of web pages from 0% to 600% and remembers it for each website.
 
-PerSite Volume 是一个 Chrome 扩展，用于调节网页音量，并为每个网站分别保存音量设置。
+## Features
 
-## 功能
+- Turns video, music and sound effects down, or boosts them up to 600%.
+- Saves the volume per website and applies it automatically on the next visit.
+- Can change a single tab only, without saving.
+- Enhanced mode captures the whole tab, for audio that cannot be boosted otherwise.
+- Shows the volume on the toolbar icon and lists the tabs that are playing audio.
+- Settings page for default values, saved websites, and backup.
+- Available in English, Simplified Chinese and Traditional Chinese.
 
-- 音量调节范围为 0%–600%。
-- 按网站保存音量，再次打开同一网站时自动应用。
-- 可以只调节当前标签页，不保存到网站设置。
-- 音量不是 100% 时，在工具栏图标上显示当前音量。
-- 弹出窗口中列出正在播放声音的标签页。
-- 增强模式：捕获整个标签页的音频后再调节音量。
-- 支持用快捷键调节音量。
-- 设置页：默认音量、滑块最大值、调节步长；添加、修改、删除和搜索已保存的网站；导出和导入设置。
-- 界面语言：简体中文、繁體中文、English。
+## Installation
 
-## 系统要求
+Requires Chrome 116 or later, or another Chromium-based browser.
 
-- Chrome 116 或更高版本，或其他基于 Chromium 的浏览器。
+1. Download or clone this repository.
+2. Open `chrome://extensions` and turn on **Developer mode**.
+3. Click **Load unpacked** and select the `extension` folder.
 
-## 安装
+## Usage
 
-1. 下载或克隆本仓库。
-2. 在 Chrome 中打开 `chrome://extensions`。
-3. 开启右上角的“开发者模式”。
-4. 点击“加载已解压的扩展程序”，选择仓库中的 `extension` 目录。
+Click the toolbar icon and choose a volume. It is saved for the current website; turn off **Remember for this site** to change only the current tab.
 
-## 使用
+Keyboard shortcuts: `Alt+Shift+Up` and `Alt+Shift+Down`. Change them at `chrome://extensions/shortcuts`.
 
-1. 点击工具栏中的 PerSite Volume 图标，打开弹出窗口。
-2. 拖动滑块、点击预设值或输入数值，设置当前网站的音量。
-3. “记住此网站的音量”默认开启，音量会保存到当前网站。关闭后，音量只对当前标签页生效，离开该网站后失效。
-4. 如果某些声音无法放大，开启“增强模式”。
+## Limitations
 
-### 快捷键
+- Audio loaded from another website without CORS permission can be turned down but not boosted. Use enhanced mode to boost it.
+- While enhanced mode is on, fullscreen video only fills the browser window.
+- The extension cannot run on `chrome://` pages or the Chrome Web Store.
 
-| 操作     | 默认快捷键    |
-| -------- | ------------- |
-| 调高音量 | `Alt+Shift+↑` |
-| 调低音量 | `Alt+Shift+↓` |
+## Privacy
 
-快捷键可以在 `chrome://extensions/shortcuts` 中修改。
+Settings are stored in the browser only. The extension collects no data.
 
-## 权限说明
+## Development
 
-| 权限                         | 用途                                                   |
-| ---------------------------- | ------------------------------------------------------ |
-| 访问所有网站（`<all_urls>`） | 在网页中运行音量控制脚本                               |
-| `storage`                    | 保存设置和各网站的音量                                 |
-| `scripting`                  | 在安装前已打开的标签页中加载脚本，并读取页面的播放状态 |
-| `tabCapture`、`offscreen`    | 增强模式                                               |
-| `favicon`                    | 显示网站图标                                           |
-
-## 已知限制
-
-- 从其他域名加载、且没有跨域（CORS）授权的音频只能调低，不能放大。可以使用增强模式放大。
-- 增强模式开启时，视频全屏只会填满浏览器窗口。
-- 无法在 `chrome://` 页面和 Chrome 应用商店页面中使用。
-- 在无痕窗口中调节的音量不会保存。
-- 本地文件（`file://`）需要在扩展详情中开启“允许访问文件网址”。
-
-## 隐私
-
-所有设置只保存在浏览器本地，不会发送到任何服务器。
-
-## 开发
-
-需要 Node.js 20 或更高版本。
+Requires Node.js 20 or later.
 
 ```sh
 npm install
 npx playwright install chromium
 npm test
-```
-
-`npm test` 会在无头 Chromium 中加载扩展并运行端到端测试。修改 `assets/icon.svg` 后，运行 `npm run icons` 重新生成图标。
-
-### 目录结构
-
-```
-extension/   扩展源代码，在 Chrome 中加载此目录
-tests/       端到端测试
-scripts/     图标生成脚本
-assets/      图标源文件
 ```
